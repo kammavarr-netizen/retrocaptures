@@ -294,6 +294,34 @@
       border-color: var(--gold) !important
     }
 
+    .nav-phone {
+      font-size: .68rem;
+      letter-spacing: .12em;
+      color: var(--bg);
+      background: var(--gold);
+      padding: .35rem 1rem;
+      border-radius: 2px;
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .nav-phone:hover {
+      background: var(--gold2) !important;
+      color: var(--bg) !important
+    }
+
+    .nav-yt {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .3s
+    }
+
+    .nav-yt:hover { color: #FF0000 }
     .nav-menu {
       display: none;
       flex-direction: column;
@@ -315,7 +343,6 @@
       .nav-links {
         display: none
       }
-
       .nav-menu {
         display: flex
       }
@@ -344,19 +371,37 @@
       opacity: 1
     }
 
-    .hero-slide img {
+    /* Blurred background layer */
+    .hero-bg-blur {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(.48) contrast(1.06) saturate(.9);
-      transform: scale3d(1.08, 1.08, 1);
-      transition: transform 8s linear;
+      filter: blur(22px) brightness(.38) saturate(.8);
+      transform: scale3d(1.1, 1.1, 1);
       will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden
     }
 
-    .hero-slide.active img {
+    /* Main foreground image — full visible */
+    .hero-main-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(.88) contrast(1.05) saturate(.92);
+      transform: scale3d(1.08, 1.08, 1);
+      transition: transform 8s linear;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      z-index: 1
+    }
+
+    .hero-slide.active .hero-main-img {
       transform: scale3d(1, 1, 1)
     }
 
@@ -1450,10 +1495,12 @@
     }
 
     .sig {
-      width: 130px;
+      width: 200px;
       margin-top: 2.5rem;
-      opacity: .6;
-      filter: invert(78%) sepia(25%) saturate(600%) hue-rotate(5deg)
+      opacity: 1;
+      background: var(--bg2);
+      padding: 1rem 1.5rem;
+      border-radius: 8px
     }
 
     @media(max-width:900px) {
@@ -2135,7 +2182,7 @@
 
   <!-- WhatsApp float -->
   <a class="wa-float" id="waFloat"
-    href="https://wa.me/917013671046?text=Hi%20Prasad%2C%20I'd%20like%20to%20enquire%20about%20a%20shoot"
+    href="https://wa.me/918688424203?text=Hi%20Prasad%2C%20I'd%20like%20to%20enquire%20about%20a%20shoot"
     target="_blank" rel="noopener">
     <span class="wa-tooltip">Chat on WhatsApp</span>
     💬
@@ -2148,6 +2195,8 @@
     <a href="#about">About</a>
     <a href="#testimonials">Testimonials</a>
     <a href="#booking">Booking</a>
+    <a href="https://www.youtube.com/@retrocaptures" target="_blank" rel="noopener">YouTube</a>
+    <a href="tel:+918688424203" style="font-size:1.2rem;color:var(--gold)">+91 86884 24203</a>
   </div>
 
   <!-- Loader -->
@@ -2183,6 +2232,11 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#about">About</a>
       <a href="#testimonials">Testimonials</a>
+      <a href="https://www.youtube.com/@retrocaptures" target="_blank" rel="noopener" class="nav-yt">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        YouTube
+      </a>
+      <a href="tel:+918688424203" class="nav-phone">📞 +91 86884 24203</a>
       <a href="#booking" class="nav-cta">Book a Session</a>
     </div>
     <button class="nav-menu" id="navMenu"><span></span><span></span><span></span></button>
@@ -2191,13 +2245,16 @@
   <!-- ═══ HERO ═══════════════════════════════════════════ -->
   <section id="hero">
     <div class="hero-slide active" id="s0">
-      <img src="images/portrait/portrait-2.jpg" loading="eager" fetchpriority="high" decoding="sync" alt="Portrait">
+      <img class="hero-bg-blur" src="images/portrait/portrait-2.jpg" alt="" aria-hidden="true">
+      <img class="hero-main-img" src="images/portrait/portrait-2.jpg" loading="eager" fetchpriority="high" decoding="sync" alt="Portrait">
     </div>
     <div class="hero-slide" id="s1">
-      <img src="images/engagement/engagement-4.jpg" loading="eager" decoding="async" alt="Engagement">
+      <img class="hero-bg-blur" src="images/portrait/portrait-8.PNG" alt="" aria-hidden="true">
+      <img class="hero-main-img" src="images/portrait/portrait-8.PNG" loading="eager" decoding="async" alt="Portrait">
     </div>
     <div class="hero-slide" id="s2">
-      <img src="images/haldi/haldi-1.jpg" loading="eager" decoding="async" alt="Haldi">
+      <img class="hero-bg-blur" src="images/stills/stills-3.png" alt="" aria-hidden="true">
+      <img class="hero-main-img" src="images/stills/stills-3.png" loading="eager" decoding="async" alt="Stills">
     </div>
     <div class="burn" id="burnOverlay"></div>
     <div class="hero-grad"></div>
@@ -2249,10 +2306,10 @@
     <div class="story-block">
       <div class="s-img slide-left">
         <div class="s-img-panel">
-          <img src="images/wedding/wedding-1.jpg" loading="lazy" alt="Wedding">
+          <img src="images/wedding/wedding-2.jpg" loading="lazy" alt="Wedding">
         </div>
         <div class="s-img-panel">
-          <img src="images/wedding/wedding-3.jpg" loading="lazy" alt="Wedding detail">
+          <img src="images/wedding/wedding-4.jpg" loading="lazy" alt="Wedding detail">
         </div>
         <div class="s-img-overlay"></div>
         <div class="s-num">01</div>
@@ -2270,10 +2327,10 @@
     <div class="story-block">
       <div class="s-img slide-right">
         <div class="s-img-panel">
-          <img src="images/portrait/portrait-7.jpg" loading="lazy" alt="Portrait">
+          <img src="images/portrait/portrait-1.png" loading="lazy" alt="Portrait">
         </div>
         <div class="s-img-panel">
-          <img src="images/portrait/portrait-3.jpg" loading="lazy" alt="Portrait detail">
+          <img src="images/portrait/portrait-6.png" loading="lazy" alt="Portrait detail">
         </div>
         <div class="s-img-overlay"></div>
         <div class="s-num">02</div>
@@ -2290,10 +2347,10 @@
     <div class="story-block">
       <div class="s-img slide-left">
         <div class="s-img-panel">
-          <img src="images/engagement/engagement-4.jpg" loading="lazy" alt="Engagement">
+          <img src="images/engagement/engagement-5.jpg" loading="lazy" alt="Engagement">
         </div>
         <div class="s-img-panel">
-          <img src="images/engagement/engagement-5.jpg" loading="lazy" alt="Engagement detail">
+          <img src="images/engagement/engagement-7.png" loading="lazy" alt="Engagement detail">
         </div>
         <div class="s-img-overlay"></div>
         <div class="s-num">03</div>
@@ -2387,7 +2444,7 @@
           hand-squeeze before the ceremony. The exact second my father saw me in the dress. We cry every time we open
           the album.</p>
         <div class="testi-divider"></div>
-        <div class="testi-name">Priya & Arjun Mehta</div>
+        <div class="testi-name">Ramesh Chowdary</div>
         <div class="testi-event">Wedding — Udaipur Palace, 2024</div>
       </div>
       <div class="testi-card ru">
@@ -2396,7 +2453,7 @@
         <p class="testi-text">I've worked with photographers across three continents. Prasad is in a class entirely his
           own. The editorial portraits he produced for our brand campaign were indistinguishable from Vogue spreads.</p>
         <div class="testi-divider"></div>
-        <div class="testi-name">Kavitha Nair</div>
+        <div class="testi-name">Arvind H &amp; Sujitha</div>
         <div class="testi-event">Editorial Campaign — Mumbai, 2025</div>
       </div>
       <div class="testi-card ru">
@@ -2405,7 +2462,7 @@
         <p class="testi-text">The before-and-after editing process alone is worth every rupee. Prasad transformed our
           venue's raw photographs into something that belongs in an art gallery. Absolutely cinematic.</p>
         <div class="testi-divider"></div>
-        <div class="testi-name">Rohan & Meera Sharma</div>
+        <div class="testi-name">Pooja Chava</div>
         <div class="testi-event">Destination Wedding — Goa, 2024</div>
       </div>
     </div>
@@ -2417,7 +2474,7 @@
   <section class="about-section" id="about">
     <div class="about-img-col">
       <img src="images/about/about-prasad.jpg" loading="eager" fetchpriority="high" alt="Prasad"
-        onerror="this.src='images/portrait/portrait-1.jpg'">
+        onerror="this.onerror=null;this.src='images/about/about-prasad.jpeg'">
       <div class="about-award">
         <div class="award-year">WPJA Award — 2024</div>
         <div class="award-text">Best Wedding Photographer,<br>South Asia</div>
@@ -2432,9 +2489,7 @@
         a director treats a scene — with intention, patience, and an unyielding respect for the authentic moment.</p>
       <p class="ru">Clients across India, Europe, and the Middle East trust me with their most irreplaceable days. I do
         not take that lightly.</p>
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Signature_of_John_Hancock.svg/1200px-Signature_of_John_Hancock.svg.png"
-        alt="Signature" class="sig ru">
+      <img src="images/about/signature.png" alt="Signature" class="sig ru">
     </div>
   </section>
 
@@ -2449,12 +2504,12 @@
 
         <div class="contact-methods">
           <a class="contact-item wa-item"
-            href="https://wa.me/917013671046?text=Hi%20Prasad%2C%20I'd%20like%20to%20enquire%20about%20a%20shoot"
+            href="https://wa.me/918688424203?text=Hi%20Prasad%2C%20I'd%20like%20to%20enquire%20about%20a%20shoot"
             target="_blank" rel="noopener">
             <span class="contact-icon">💬</span>
             <div>
               <div class="contact-label">WhatsApp — Fastest Response</div>
-              <div class="contact-value">+91 70136 71046</div>
+              <div class="contact-value">+91 86884 24203</div>
             </div>
           </a>
           <a class="contact-item" href="mailto:retrocaptures@gmail.com">
@@ -2468,7 +2523,7 @@
             <span class="contact-icon" style="font-size:1rem">📍</span>
             <div>
               <div class="contact-label">Based in</div>
-              <div class="contact-value">Hyderabad, India · Available Worldwide</div>
+              <div class="contact-value">Kakinada, India · Available Worldwide</div>
             </div>
           </div>
         </div>
@@ -2510,7 +2565,7 @@
           </div>
           <div class="submit-row ru">
             <button type="submit" class="btn-submit" id="submitBtn"><span>Send Inquiry</span></button>
-            <a href="https://wa.me/917013671046?text=Hi%20Prasad%2C%20I'd%20like%20to%20book%20a%20session"
+            <a href="https://wa.me/918688424203?text=Hi%20Prasad%2C%20I'd%20like%20to%20book%20a%20session"
               target="_blank" class="btn-wa-form" title="Chat on WhatsApp">💬</a>
           </div>
         </form>
@@ -2542,8 +2597,9 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="https://www.instagram.com/retrocaptures.in/" target="_blank" rel="noopener">Instagram &nearr;</a>
-        <a href="https://wa.me/917013671046" target="_blank">WhatsApp &nearr;</a>
-        <a href="/cdn-cgi/l/email-protection#95e7f0e1e7faf6f4e5e1e0e7f0e6d5f2f8f4fcf9bbf6faf8">retrocaptures@gmail.com</a>
+        <a href="https://www.youtube.com/@retrocaptures" target="_blank" rel="noopener">YouTube &nearr;</a>
+        <a href="https://wa.me/918688424203" target="_blank">WhatsApp &nearr;</a>
+        <a href="mailto:retrocaptures@gmail.com">retrocaptures@gmail.com</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2644,20 +2700,16 @@
     /* ══════════════════════════════════════════════════════
        LOADER → HERO ENTRANCE
     ══════════════════════════════════════════════════════ */
-    // Force page to top immediately — before anything renders
+    // Force page to top immediately
     window.scrollTo(0, 0);
     history.scrollRestoration = 'manual';
     document.body.style.overflow = 'hidden';
     lenis.stop();
 
-    window.addEventListener('load', () => {
-      // Ensure we're at top again after all assets load
+    window.addEventListener('load', function() {
       window.scrollTo(0, 0);
-      lenis.scrollTo(0, { immediate: true });
-
       const tl = gsap.timeline({
         onComplete: () => {
-          // Unlock scroll only after loader fully exits
           document.body.style.overflow = '';
           lenis.start();
         }
@@ -2782,8 +2834,7 @@
 
     CATS.forEach(({ key, label }) => {
       for (let i = 1; i <= 10; i++) {
-        // Store both jpg and png paths; render immediately and hide if neither loads
-        PHOTOS.push({ jpg: `images/${key}/${key}-${i}.jpg`, png: `images/${key}/${key}-${i}.png`, t: `${label} ${i}`, c: key });
+        PHOTOS.push({ jpg: `images/${key}/${key}-${i}.jpg`, png: `images/${key}/${key}-${i}.png`, jpeg: `images/${key}/${key}-${i}.jpeg`, t: `${label} ${i}`, c: key });
       }
     });
 
@@ -2811,12 +2862,20 @@
         img.decoding = 'async';
 
         img.onerror = function() {
-          if (!img._triedPng) {
-            img._triedPng = true;
+          if (!img._triedJpeg) {
+            img._triedJpeg = true;
             img.onerror = function() {
-              el.style.cssText = 'display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;break-inside:avoid';
+              if (!img._triedPng) {
+                img._triedPng = true;
+                img.onerror = function() {
+                  el.style.cssText = 'display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;break-inside:avoid';
+                };
+                img.src = p.png;
+              } else {
+                el.style.cssText = 'display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;break-inside:avoid';
+              }
             };
-            img.src = p.png;
+            img.src = p.jpeg;
           } else {
             el.style.cssText = 'display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;break-inside:avoid';
           }
@@ -2923,7 +2982,7 @@
         msg     ? `💬 *Message:* ${msg}`    : null,
       ].filter(Boolean).join('\n');
 
-      const waURL = `https://wa.me/917013671046?text=${encodeURIComponent(lines)}`;
+      const waURL = `https://wa.me/918688424203?text=${encodeURIComponent(lines)}`;
 
       btn.querySelector('span').textContent = 'Sending…';
       setTimeout(() => {
